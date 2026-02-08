@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Invitation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            width: 90%;
+            z-index: 10;
+            position: relative;
+        }
+        
+        /* Heart container for animation */
+        .heart-container {
+            margin: 0 auto 40px;
+            width: 300px;
+            height: 300px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* Animated heart */
+        .heart {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: #ff4d6d;
+            transform: rotate(45deg);
+            animation: heartbeat 1.2s infinite;
+            box-shadow: 0 0 40px rgba(255, 0, 85, 0.7);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+        
+        .heart:before {
+            top: -50px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -50px;
+        }
+        
+        /* Heartbeat animation */
+        @keyframes heartbeat {
+            0% {
+                transform: rotate(45deg) scale(1);
+            }
+            25% {
+                transform: rotate(45deg) scale(1.1);
+            }
+            50% {
+                transform: rotate(45deg) scale(1);
+            }
+            75% {
+                transform: rotate(45deg) scale(1.05);
+            }
+            100% {
+                transform: rotate(45deg) scale(1);
+            }
+        }
+        
+        /* Initial title */
+        .title {
+            color: #fff;
+            font-size: 3.5rem;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 0 #ff4d6d;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.5s;
+        }
+        
+        /* Click me button */
+        .click-btn {
+            background: linear-gradient(to right, #ff4d6d, #ff8fa3);
+            color: white;
+            border: none;
+            padding: 18px 45px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 30px;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeIn 1s forwards 2s;
+        }
+        
+        .click-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.6);
+            background: linear-gradient(to right, #ff335c, #ff758f);
+        }
+        
+        .click-btn:active {
+            transform: translateY(0);
+        }
+        
+        /* Valentine message (initially hidden) */
+        .valentine-message {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+            display: none;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .valentine-message.show {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .question {
+            font-size: 2.8rem;
+            color: #ff4d6d;
+            margin-bottom: 40px;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .response-btn {
+            padding: 18px 50px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 180px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #4CAF50, #8BC34A);
+            color: white;
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.4);
+        }
+        
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 12px 25px rgba(76, 175, 80, 0.6);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #ff4d6d, #ff8fa3);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+            position: relative;
+        }
+        
+        .no-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        /* Response message */
+        .response-message {
+            margin-top: 40px;
+            font-size: 2.2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            min-height: 60px;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        
+        .response-message.show {
+            opacity: 1;
+        }
+        
+        /* Floating hearts in background */
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: rgba(255, 77, 109, 0.7);
+            opacity: 0;
+        }
+        
+        /* Fade in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .question {
+                font-size: 2.2rem;
+            }
+            
+            .response-btn {
+                padding: 15px 35px;
+                font-size: 1.5rem;
+                min-width: 140px;
+            }
+            
+            .heart-container {
+                width: 250px;
+                height: 250px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.8rem;
+            }
+            
+            .valentine-message {
+                padding: 25px 20px;
+            }
+            
+            .buttons-container {
+                gap: 15px;
+            }
+            
+            .response-btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Happy Valentine's Day!</h1>
+        
+        <div class="heart-container">
+            <div class="heart"></div>
+        </div>
+        
+        <button class="click-btn" id="clickMe">
+            <i class="fas fa-hand-pointer"></i> Click Me
+        </button>
+        
+        <div class="valentine-message" id="valentineMessage">
+            <div class="question" id="question">Will you be my Valentine?</div>
+            <div class="buttons-container">
+                <button class="response-btn yes-btn" id="yesBtn">YES!</button>
+                <button class="response-btn no-btn" id="noBtn">No</button>
+            </div>
+            <div class="response-message" id="responseMessage"></div>
+        </div>
+    </div>
+    
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const clickMeBtn = document.getElementById('clickMe');
+            const valentineMessage = document.getElementById('valentineMessage');
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const responseMessage = document.getElementById('responseMessage');
+            const floatingHearts = document.getElementById('floatingHearts');
+            const question = document.getElementById('question');
+            
+            // Create floating hearts in the background
+            function createFloatingHearts() {
+                const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '💞'];
+                const numHearts = 20;
+                
+                for (let i = 0; i < numHearts; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                    
+                    // Random position
+                    const leftPos = Math.random() * 100;
+                    const animationDelay = Math.random() * 5;
+                    
+                    heart.style.left = `${leftPos}vw`;
+                    heart.style.top = `-30px`;
+                    heart.style.fontSize = `${Math.random() * 20 + 15}px`;
+                    heart.style.opacity = Math.random() * 0.5 + 0.3;
+                    
+                    // Animation
+                    heart.style.animation = `floatUp ${Math.random() * 10 + 10}s linear infinite`;
+                    heart.style.animationDelay = `${animationDelay}s`;
+                    
+                    floatingHearts.appendChild(heart);
+                }
+                
+                // Add CSS for float animation
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes floatUp {
+                        0% {
+                            transform: translateY(0) rotate(0deg);
+                            opacity: ${Math.random() * 0.5 + 0.3};
+                        }
+                        100% {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+            
+            // After 3 seconds, prompt the user to click the button
+            setTimeout(() => {
+                // Create a subtle pulsing effect on the button
+                clickMeBtn.style.animation = 'pulse 1.5s infinite';
+                
+                // Add CSS for pulse animation
+                const pulseStyle = document.createElement('style');
+                pulseStyle.innerHTML = `
+                    @keyframes pulse {
+                        0% {
+                            transform: scale(1);
+                            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+                        }
+                        50% {
+                            transform: scale(1.05);
+                            box-shadow: 0 12px 25px rgba(255, 77, 109, 0.7);
+                        }
+                        100% {
+                            transform: scale(1);
+                            box-shadow: 0 8px 20px rgba(255, 77, 109, 0.4);
+                        }
+                    }
+                `;
+                document.head.appendChild(pulseStyle);
+                
+                // Show a prompt message
+                const promptMessage = document.createElement('div');
+                promptMessage.textContent = "Psst... Click the button above!";
+                promptMessage.style.cssText = `
+                    color: #fff;
+                    font-size: 1.5rem;
+                    margin-top: 20px;
+                    font-style: italic;
+                    text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+                    animation: fadeIn 1s forwards;
+                `;
+                
+                // Insert after the button
+                clickMeBtn.parentNode.insertBefore(promptMessage, clickMeBtn.nextSibling);
+                
+                // Remove the prompt after 5 seconds
+                setTimeout(() => {
+                    promptMessage.style.transition = 'opacity 1s';
+                    promptMessage.style.opacity = '0';
+                    setTimeout(() => {
+                        if (promptMessage.parentNode) {
+                            promptMessage.parentNode.removeChild(promptMessage);
+                        }
+                    }, 1000);
+                }, 5000);
+            }, 3000);
+            
+            // When "Click Me" button is clicked
+            clickMeBtn.addEventListener('click', function() {
+                // Hide the button with animation
+                clickMeBtn.style.transition = 'opacity 0.5s, transform 0.5s';
+                clickMeBtn.style.opacity = '0';
+                clickMeBtn.style.transform = 'translateY(20px)';
+                
+                // Also hide the title
+                document.querySelector('.title').style.transition = 'opacity 0.5s';
+                document.querySelector('.title').style.opacity = '0';
+                
+                // Show the valentine message with animation
+                setTimeout(() => {
+                    valentineMessage.classList.add('show');
+                    
+                    // Create additional floating hearts when the message appears
+                    createExtraHearts();
+                }, 500);
+                
+                // Remove the button from DOM after animation
+                setTimeout(() => {
+                    clickMeBtn.style.display = 'none';
+                }, 1000);
+            });
+            
+            // When "YES!" button is clicked
+            yesBtn.addEventListener('click', function() {
+                question.innerHTML = "Yay! You made me the happiest person! 💖";
+                responseMessage.textContent = "I can't wait to celebrate Valentine's Day with you! 💕";
+                responseMessage.classList.add('show');
+                
+                // Hide the buttons
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                
+                // Create celebration hearts
+                createCelebrationHearts();
+                
+                // Change background to more romantic color
+                document.body.style.background = 'linear-gradient(135deg, #ffafbd, #ffc3a0, #ffdde1)';
+                document.body.style.transition = 'background 2s';
+            });
+            
+            // When "No" button is clicked
+            noBtn.addEventListener('click', function() {
+                // Move the "No" button to a random position
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Calculate random position within container
+                const maxX = containerRect.width - noBtn.offsetWidth;
+                const maxY = containerRect.height - noBtn.offsetHeight;
+                
+                const randomX = Math.random() * maxX;
+                const randomY = Math.random() * maxY;
+                
+                noBtn.style.position = 'absolute';
+                noBtn.style.left = `${randomX}px`;
+                noBtn.style.top = `${randomY}px`;
+                noBtn.style.transition = 'left 0.3s, top 0.3s';
+                
+                // Change the "Yes" button text to encourage
+                yesBtn.textContent = "Please say YES! 💖";
+                
+                // Make "Yes" button bigger
+                yesBtn.style.transform = 'scale(1.2)';
+                yesBtn.style.transition = 'transform 0.3s';
+                
+                // Update the response message
+                responseMessage.textContent = "Are you sure? Please reconsider! 😢";
+                responseMessage.classList.add('show');
+                
+                // Change question text
+                question.innerHTML = "Pretty please? 🥺";
+            });
+            
+            // Create extra floating hearts when the message appears
+            function createExtraHearts() {
+                const heartContainer = document.querySelector('.heart-container');
+                const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '💞'];
+                
+                for (let i = 0; i < 15; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                    
+                    // Start from the center heart
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = `${Math.random() * 25 + 20}px`;
+                    heart.style.opacity = '0.8';
+                    heart.style.position = 'absolute';
+                    heart.style.transform = 'translate(-50%, -50%)';
+                    heart.style.zIndex = '5';
+                    
+                    document.querySelector('.container').appendChild(heart);
+                    
+                    // Animate outward
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 300 + 200;
+                    const duration = Math.random() * 1.5 + 1;
+                    
+                    const endX = Math.cos(angle) * distance;
+                    const endY = Math.sin(angle) * distance;
+                    
+                    heart.animate([
+                        { transform: 'translate(-50%, -50%) scale(1)', opacity: 0.8 },
+                        { transform: `translate(${endX}px, ${endY}px) scale(0.5)`, opacity: 0 }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'ease-out'
+                    });
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, duration * 1000);
+                }
+            }
+            
+            // Create celebration hearts for "YES" response
+            function createCelebrationHearts() {
+                const heartIcons = ['❤️', '💖', '💕', '💗', '💓', '💞'];
+                
+                // Create lots of hearts
+                for (let i = 0; i < 50; i++) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                    
+                    // Random starting position at bottom
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.top = `${100 + Math.random() * 20}vh`;
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.opacity = Math.random() * 0.7 + 0.3;
+                    heart.style.zIndex = '5';
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Celebration animation - float upward with rotation
+                    const duration = Math.random() * 3 + 2;
+                    const endY = -100 - Math.random() * 100;
+                    const rotation = Math.random() * 720 - 360;
+                    
+                    heart.animate([
+                        { 
+                            transform: `translateY(0) rotate(0deg)`,
+                            opacity: heart.style.opacity
+                        },
+                        { 
+                            transform: `translateY(${endY}vh) rotate(${rotation}deg)`,
+                            opacity: 0
+                        }
+                    ], {
+                        duration: duration * 1000,
+                        easing: 'ease-in'
+                    });
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        if (heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, duration * 1000);
+                }
+            }
+            
+            // Initialize floating hearts in background
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
